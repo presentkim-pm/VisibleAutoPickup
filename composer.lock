@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9b8fffe905a8f2cdb33a2c7a037c38e8",
+    "content-hash": "aed90315a3af9460c190d85e7050b0f4",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -145,16 +145,16 @@
         },
         {
             "name": "axolotl-pm/bedrock-protocol",
-            "version": "64.0.1+bedrock-1.26.60",
+            "version": "64.0.2+bedrock-1.26.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockProtocol.git",
-                "reference": "cfbe298338c41fe3b15a46b41be1e2a62aebf825"
+                "reference": "316192185881019847caad9961d9f9cd4dfeb788"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/cfbe298338c41fe3b15a46b41be1e2a62aebf825",
-                "reference": "cfbe298338c41fe3b15a46b41be1e2a62aebf825",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/316192185881019847caad9961d9f9cd4dfeb788",
+                "reference": "316192185881019847caad9961d9f9cd4dfeb788",
                 "shasum": ""
             },
             "require": {
@@ -186,9 +186,9 @@
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "support": {
                 "issues": "https://github.com/axolotl-pm/BedrockProtocol/issues",
-                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.1+bedrock-1.26.60"
+                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.2+bedrock-1.26.60"
             },
-            "time": "2026-11-14T01:53:43+00:00"
+            "time": "2026-12-01T07:32:47+00:00"
         },
         {
             "name": "axolotl-pm/nethernet",
@@ -241,16 +241,16 @@
         },
         {
             "name": "axolotl-pm/pocketmine-mp",
-            "version": "5.51.2",
+            "version": "5.51.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/PocketMine-MP.git",
-                "reference": "208bd1202ccbda139b67b2ca9088d8eb08549b66"
+                "reference": "155f7209e725cf70dc0dd684479d791a7310990e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/PocketMine-MP/zipball/208bd1202ccbda139b67b2ca9088d8eb08549b66",
-                "reference": "208bd1202ccbda139b67b2ca9088d8eb08549b66",
+                "url": "https://api.github.com/repos/axolotl-pm/PocketMine-MP/zipball/155f7209e725cf70dc0dd684479d791a7310990e",
+                "reference": "155f7209e725cf70dc0dd684479d791a7310990e",
                 "shasum": ""
             },
             "require": {
@@ -258,7 +258,7 @@
                 "axolotl-pm/bedrock-block-upgrade-schema": "~5.5.0+bedrock-1.26.60",
                 "axolotl-pm/bedrock-data": "~6.10.0+bedrock-1.26.60",
                 "axolotl-pm/bedrock-item-upgrade-schema": "~1.20.0+bedrock-1.26.60",
-                "axolotl-pm/bedrock-protocol": "~64.0.0+bedrock-1.26.60",
+                "axolotl-pm/bedrock-protocol": "~64.0.2+bedrock-1.26.60",
                 "axolotl-pm/nethernet": "^0.3.2",
                 "axolotl-pm/xoroshiro128pp": "^0.1.0",
                 "composer-runtime-api": "^2.0",
@@ -299,7 +299,7 @@
                 "pocketmine/raklib": "~1.2.0",
                 "pocketmine/raklib-ipc": "~1.0.0",
                 "pocketmine/snooze": "^0.5.0",
-                "ramsey/uuid": "~4.9.0",
+                "ramsey/uuid": "~4.10.0",
                 "symfony/filesystem": "~6.4.0"
             },
             "replace": {
@@ -308,7 +308,7 @@
                 "symfony/polyfill-mbstring": "*"
             },
             "require-dev": {
-                "phpstan/phpstan": "2.1.46",
+                "phpstan/phpstan": "2.3.7",
                 "phpstan/phpstan-phpunit": "^2.0.0",
                 "phpstan/phpstan-strict-rules": "^2.0.0",
                 "phpunit/phpunit": "^10.5.24"
@@ -333,9 +333,9 @@
             "homepage": "https://pmmp.io",
             "support": {
                 "issues": "https://github.com/axolotl-pm/PocketMine-MP/issues",
-                "source": "https://github.com/axolotl-pm/PocketMine-MP/tree/5.51.2"
+                "source": "https://github.com/axolotl-pm/PocketMine-MP/tree/5.51.3"
             },
-            "time": "2026-11-14T03:56:46+00:00"
+            "time": "2026-12-02T01:03:27+00:00"
         },
         {
             "name": "axolotl-pm/xoroshiro128pp",
@@ -921,43 +921,129 @@
             "time": "2023-05-22T23:43:01+00:00"
         },
         {
-            "name": "presentkim/remove-plugin-data-folder",
-            "version": "2.0.0",
+            "name": "presentkim/config-reader",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/presentkim-pm/remove-plugin-data-folder.git",
-                "reference": "26dc532f3166be5c699a29165f70daa258158051"
+                "url": "https://github.com/presentkim-pm/config-reader.git",
+                "reference": "d4b81fb0b86ae4b27816849971bdbf22ea623443"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/presentkim-pm/remove-plugin-data-folder/zipball/26dc532f3166be5c699a29165f70daa258158051",
-                "reference": "26dc532f3166be5c699a29165f70daa258158051",
+                "url": "https://api.github.com/repos/presentkim-pm/config-reader/zipball/d4b81fb0b86ae4b27816849971bdbf22ea623443",
+                "reference": "d4b81fb0b86ae4b27816849971bdbf22ea623443",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.4",
-                "pocketmine/pocketmine-mp": "^5.0"
+                "pocketmine/pocketmine-mp": "^5.0",
+                "presentkim/item-serialize-utils": "^4.1"
             },
             "require-dev": {
                 "axolotl-pm/pocketmine-mp": "^5.51",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
                 "phpunit/phpunit": "^12.0"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "kim\\present\\removeplugindatafolder\\": "src/kim/present/removeplugindatafolder/"
+                    "kim\\present\\configreader\\": "src/kim/present/configreader/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
-            "description": "Removes the empty data folder that axolotl-pm/PocketMine-MP creates for plugins that never use it",
+            "description": "Typed, validating reader for plugin config values of axolotl-pm/PocketMine-MP",
             "support": {
-                "issues": "https://github.com/presentkim-pm/remove-plugin-data-folder/issues",
-                "source": "https://github.com/presentkim-pm/remove-plugin-data-folder/tree/2.0.0"
+                "issues": "https://github.com/presentkim-pm/config-reader/issues",
+                "source": "https://github.com/presentkim-pm/config-reader/tree/1.1.0"
             },
-            "time": "2026-11-27T03:18:07+00:00"
+            "time": "2026-12-02T02:45:14+00:00"
+        },
+        {
+            "name": "presentkim/item-serialize-utils",
+            "version": "4.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/presentkim-pm/item-serialize-utils.git",
+                "reference": "41118aa094ae03b78b124ae34f30a646c1d84cf9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/presentkim-pm/item-serialize-utils/zipball/41118aa094ae03b78b124ae34f30a646c1d84cf9",
+                "reference": "41118aa094ae03b78b124ae34f30a646c1d84cf9",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4",
+                "pocketmine/pocketmine-mp": "^5.0",
+                "presentkim/nbt-serializer": "^3.0"
+            },
+            "require-dev": {
+                "axolotl-pm/pocketmine-mp": "^5.51",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "kim\\present\\utils\\itemserialize\\": "src/kim/present/utils/itemserialize/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Provides utils for (de)serialize items more shorter and easier for axolotl-pm/PocketMine-MP",
+            "support": {
+                "issues": "https://github.com/presentkim-pm/item-serialize-utils/issues",
+                "source": "https://github.com/presentkim-pm/item-serialize-utils/tree/4.1.0"
+            },
+            "time": "2026-12-01T21:55:57+00:00"
+        },
+        {
+            "name": "presentkim/nbt-serializer",
+            "version": "3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/presentkim-pm/nbt-serializer.git",
+                "reference": "384bb2135b38a728351b49ad9fc906d50eeeeca7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/presentkim-pm/nbt-serializer/zipball/384bb2135b38a728351b49ad9fc906d50eeeeca7",
+                "reference": "384bb2135b38a728351b49ad9fc906d50eeeeca7",
+                "shasum": ""
+            },
+            "require": {
+                "ext-zlib": "*",
+                "php": "^8.4",
+                "pocketmine/nbt": "^1.2"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "kim\\present\\serializer\\nbt\\": "src/kim/present/serializer/nbt"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Provides util class for (de)serialize nbt tag more shorter and easier for axolotl-pm/PocketMine-MP",
+            "support": {
+                "issues": "https://github.com/presentkim-pm/nbt-serializer/issues",
+                "source": "https://github.com/presentkim-pm/nbt-serializer/tree/3.0.0"
+            },
+            "time": "2026-11-27T02:04:57+00:00"
         },
         {
             "name": "ramsey/collection",
@@ -1037,16 +1123,16 @@
         },
         {
             "name": "ramsey/uuid",
-            "version": "4.9.4",
+            "version": "4.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ramsey/uuid.git",
-                "reference": "75d73f48d02797c2c285a7e9f348fadc0102ffe2"
+                "reference": "f9aa3efc8015fcbc013d84d699583b268ccb593a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ramsey/uuid/zipball/75d73f48d02797c2c285a7e9f348fadc0102ffe2",
-                "reference": "75d73f48d02797c2c285a7e9f348fadc0102ffe2",
+                "url": "https://api.github.com/repos/ramsey/uuid/zipball/f9aa3efc8015fcbc013d84d699583b268ccb593a",
+                "reference": "f9aa3efc8015fcbc013d84d699583b268ccb593a",
                 "shasum": ""
             },
             "require": {
@@ -1058,23 +1144,22 @@
                 "rhumsaa/uuid": "self.version"
             },
             "require-dev": {
-                "captainhook/captainhook": "^5.25",
-                "captainhook/plugin-composer": "^5.3",
-                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "ergebnis/composer-normalize": "^2.47",
-                "mockery/mockery": "^1.6",
-                "paragonie/random-lib": "^2",
-                "php-mock/php-mock": "^2.6",
-                "php-mock/php-mock-mockery": "^1.5",
+                "captainhook/captainhook": "^5.29.3",
+                "captainhook/plugin-composer": "^5.3.3",
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+                "mockery/mockery": "^1.6.15",
+                "paragonie/random-lib": "^2.0.3",
+                "php-mock/php-mock": "^2.7.0",
+                "php-mock/php-mock-mockery": "^1.5.0",
                 "php-parallel-lint/php-parallel-lint": "^1.4.0",
                 "phpbench/phpbench": "^1.2.14",
-                "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-mockery": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^9.6",
-                "slevomat/coding-standard": "^8.18",
-                "squizlabs/php_codesniffer": "^3.13"
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.3.5",
+                "phpstan/phpstan-mockery": "^2.0.0",
+                "phpstan/phpstan-phpunit": "^2.1.2",
+                "phpunit/phpunit": "^9.6.39",
+                "slevomat/coding-standard": "^8.31.3",
+                "squizlabs/php_codesniffer": "^4.0.4"
             },
             "suggest": {
                 "ext-bcmath": "Enables faster math with arbitrary-precision integers using BCMath.",
@@ -1109,9 +1194,9 @@
             ],
             "support": {
                 "issues": "https://github.com/ramsey/uuid/issues",
-                "source": "https://github.com/ramsey/uuid/tree/4.9.4"
+                "source": "https://github.com/ramsey/uuid/tree/4.10.0"
             },
-            "time": "2026-09-16T11:39:30+00:00"
+            "time": "2026-11-14T23:23:20+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -1247,16 +1332,16 @@
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.9.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/9e33da9553fe7786f0962b35f4e4ecf01be89def",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
@@ -1298,9 +1383,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-09-13T18:51:52+00:00"
+            "time": "2026-11-28T17:47:43+00:00"
         },
         {
             "name": "phar-io/manifest",

@@ -27,7 +27,7 @@ declare(strict_types=1);
 
 namespace kim\present\visibleautopickup;
 
-use kim\present\removeplugindatafolder\PluginDataFolderEraser;
+use kim\present\configreader\ConfigReader;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDeathEvent;
@@ -41,8 +41,13 @@ use pocketmine\world\World;
 
 final class Main extends PluginBase implements Listener{
 
+    private PluginConfig $pluginConfig;
+
     protected function onEnable() : void{
-        PluginDataFolderEraser::erase($this);
+        $this->saveDefaultConfig();
+        $reader = ConfigReader::fromConfig($this->getConfig());
+        $this->pluginConfig = PluginConfig::fromReader($reader);
+        $reader->logWarnings($this->getLogger());
 
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
     }
@@ -55,13 +60,19 @@ final class Main extends PluginBase implements Listener{
         }
 
         $world = $player->getWorld();
+        if($this->pluginConfig->isWorldDisabled($world->getFolderName())){
+            return;
+        }
+
         $dropVec = $event->getBlock()->getPosition()->add(0.5, 0, 0.5);
 
         $this->dropItems($player, $world, $dropVec, $event->getDrops());
         $event->setDrops([]);
 
-        $this->dropXpOrbs($player, $world, $dropVec, $event->getXpDropAmount());
-        $event->setXpDropAmount(0);
+        if($this->pluginConfig->experience){
+            $this->dropXpOrbs($player, $world, $dropVec, $event->getXpDropAmount());
+            $event->setXpDropAmount(0);
+        }
     }
 
     /** @priority HIGHEST */
@@ -78,19 +89,27 @@ final class Main extends PluginBase implements Listener{
         }
 
         $world = $player->getWorld();
+        if($this->pluginConfig->isWorldDisabled($world->getFolderName())){
+            return;
+        }
+
         $dropVec = $entity->getPosition()->asVector3();
 
         $this->dropItems($player, $world, $dropVec, $event->getDrops());
         $event->setDrops([]);
 
-        $this->dropXpOrbs($player, $world, $dropVec, $event->getXpDropAmount());
-        $event->setXpDropAmount(0);
+        if($this->pluginConfig->experience){
+            $this->dropXpOrbs($player, $world, $dropVec, $event->getXpDropAmount());
+            $event->setXpDropAmount(0);
+        }
     }
 
     /** @param Item[] $items */
     private function dropItems(Player $owner, World $world, Vector3 $dropVec, array $items) : void{
+        $delay = $this->pluginConfig->pickupDelay;
         foreach($items as $dropItem){
-            $itemEntity = $world->dropItem($dropVec, $dropItem, null, 20);
+            // Others can not pick it up before the owner does
+            $itemEntity = $world->dropItem($dropVec, $dropItem, null, max(20, $delay + 1));
             if($itemEntity === null){
                 continue;
             }
@@ -104,7 +123,7 @@ final class Main extends PluginBase implements Listener{
                     $itemEntity->setPickupDelay(0);
                     $itemEntity->onCollideWithPlayer($owner);
                 }
-            ), 10);
+            ), $delay);
         }
     }
 

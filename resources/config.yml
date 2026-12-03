@@ -1,0 +1,13 @@
+# Main configuration file for VisibleAutoPickup
+
+# Worlds where the plugin does nothing [list of world folder names] (default: [])
+# Example: disabled-worlds: [ "lobby", "minigame" ]
+disabled-worlds: [ ]
+
+# How long before the drops are pulled to the player [float: seconds] (default: 0.5)
+# At least 1 tick. Others cannot pick the items up before this, so it is also the owner priority time.
+pickup-delay: 0.5
+
+# Whether the xp orbs are also sent to the player [bool] (default: true)
+# false leaves the xp orbs of the broken blocks and killed mobs as they are.
+experience: true
