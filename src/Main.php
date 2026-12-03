@@ -88,12 +88,15 @@ final class Main extends PluginBase implements Listener{
             return;
         }
 
-        $world = $player->getWorld();
+        $world = $entity->getWorld();
         if($this->pluginConfig->isWorldDisabled($world->getFolderName())){
             return;
         }
 
         $dropVec = $entity->getPosition()->asVector3();
+        if(!$this->isNear($player, $world, $dropVec)){
+            return;
+        }
 
         $this->dropItems($player, $world, $dropVec, $event->getDrops());
         $event->setDrops([]);
@@ -115,8 +118,13 @@ final class Main extends PluginBase implements Listener{
             }
 
             $this->getScheduler()->scheduleDelayedTask(new ClosureTask(
-                function() use ($owner, $itemEntity) : void{
+                function() use ($owner, $world, $itemEntity) : void{
                     if($itemEntity->isClosed() || $owner->isClosed()){
+                        return;
+                    }
+
+                    // The owner went too far or to another world, so the item is left on the ground as usual
+                    if(!$this->isNear($owner, $world, $itemEntity->getPosition())){
                         return;
                     }
 
@@ -131,8 +139,12 @@ final class Main extends PluginBase implements Listener{
         foreach($world->dropExperience($dropVec, $xp) as $xpEntity){
             $xpEntity->setTargetPlayer($owner);
             $this->getScheduler()->scheduleDelayedTask(new ClosureTask(
-                function() use ($owner, $xpEntity) : void{
+                function() use ($owner, $world, $xpEntity) : void{
                     if($xpEntity->isClosed() || $owner->isClosed()){
+                        return;
+                    }
+
+                    if(!$this->isNear($owner, $world, $xpEntity->getPosition())){
                         return;
                     }
 
@@ -140,5 +152,11 @@ final class Main extends PluginBase implements Listener{
                 }
             ), 20);
         }
+    }
+
+    /** Whether the player is in the world and within the max distance from the position */
+    private function isNear(Player $player, World $world, Vector3 $position) : bool{
+        return $player->getWorld() === $world
+            && $player->getPosition()->distanceSquared($position) <= $this->pluginConfig->maxDistance ** 2;
     }
 }

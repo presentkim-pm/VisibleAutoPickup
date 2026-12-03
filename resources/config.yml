@@ -11,3 +11,9 @@ pickup-delay: 0.5
 # Whether the xp orbs are also sent to the player [bool] (default: true)
 # false leaves the xp orbs of the broken blocks and killed mobs as they are.
 experience: true
+
+# How far the owner can be from the drops [float: blocks] (default: 16)
+# A killed mob only counts when the killer is within this distance of it. When the items are about to be
+# picked up, the owner must still be in the same world and within this distance, or the items just stay
+# on the ground and anyone can pick them up. At least 1.
+max-distance: 16

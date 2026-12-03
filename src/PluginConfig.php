@@ -34,11 +34,13 @@ final readonly class PluginConfig{
     /**
      * @param array<string, true> $disabledWorlds world folder name => true
      * @param int                 $pickupDelay    ticks before the drops are pulled to the owner
+     * @param float               $maxDistance    blocks between the owner and the drops (or the killed mob)
      */
     private function __construct(
         public array $disabledWorlds,
         public int $pickupDelay,
-        public bool $experience
+        public bool $experience,
+        public float $maxDistance
     ){}
 
     /** Reads the config, invalid values are replaced with the defaults and reported as warnings of the reader */
@@ -51,7 +53,8 @@ final readonly class PluginConfig{
         return new self(
             $disabledWorlds,
             $reader->ticks("pickup-delay", 0.5, 1),
-            $reader->bool("experience", true)
+            $reader->bool("experience", true),
+            $reader->float("max-distance", 16.0, 1.0)
         );
     }
 
