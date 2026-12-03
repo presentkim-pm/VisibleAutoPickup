@@ -28,6 +28,8 @@ declare(strict_types=1);
 namespace kim\present\visibleautopickup;
 
 use kim\present\configreader\ConfigReader;
+use kim\present\libmultilingual\traits\MultilingualPluginTrait;
+use kim\present\utils\playsound\FeedbackPreferences;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDeathEvent;
@@ -40,8 +42,12 @@ use pocketmine\scheduler\ClosureTask;
 use pocketmine\world\World;
 
 final class Main extends PluginBase implements Listener{
+    use MultilingualPluginTrait;
 
     private PluginConfig $pluginConfig;
+
+    /** Null unless the `player-toggle` of the config is on */
+    private ?PickupPreferences $preferences = null;
 
     protected function onEnable() : void{
         $this->saveDefaultConfig();
@@ -50,12 +56,28 @@ final class Main extends PluginBase implements Listener{
         $reader->logWarnings($this->getLogger());
 
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
+
+        if($this->pluginConfig->playerToggle){
+            $this->preferences = new PickupPreferences($this->getDataFolder());
+            $this->getServer()->getCommandMap()->register(
+                $this->getName(),
+                new AutoPickupCommand($this, $this->preferences, $this->pluginConfig->feedbackSound)
+            );
+            if($this->pluginConfig->feedbackSound){
+                FeedbackPreferences::registerCommand($this);
+            }
+        }
+    }
+
+    /** Whether the player has automatic pickup on, which is always so unless players can turn it off */
+    private function isEnabledFor(Player $player) : bool{
+        return $this->preferences === null || $this->preferences->isEnabled($player);
     }
 
     /** @priority HIGHEST */
     public function onBlockBreakEvent(BlockBreakEvent $event) : void{
         $player = $event->getPlayer();
-        if(!$player->hasFiniteResources()){
+        if(!$player->hasFiniteResources() || !$this->isEnabledFor($player)){
             return;
         }
 
@@ -84,7 +106,7 @@ final class Main extends PluginBase implements Listener{
         }
 
         $player = $lastDamageEvent->getDamager();
-        if(!($player instanceof Player)){
+        if(!($player instanceof Player) || !$this->isEnabledFor($player)){
             return;
         }
 

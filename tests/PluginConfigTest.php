@@ -17,6 +17,8 @@ final class PluginConfigTest extends TestCase{
         self::assertSame(10, $config->pickupDelay);
         self::assertTrue($config->experience);
         self::assertSame(16.0, $config->maxDistance);
+        self::assertFalse($config->playerToggle);
+        self::assertTrue($config->feedbackSound);
         self::assertFalse($config->isWorldDisabled("world"));
     }
 
@@ -25,7 +27,9 @@ final class PluginConfigTest extends TestCase{
             "disabled-worlds" => ["lobby", "minigame"],
             "pickup-delay" => 1.5,
             "experience" => false,
-            "max-distance" => 8
+            "max-distance" => 8,
+            "player-toggle" => true,
+            "feedback-sound" => false
         ]);
         $config = PluginConfig::fromReader($reader);
 
@@ -33,6 +37,8 @@ final class PluginConfigTest extends TestCase{
         self::assertSame(30, $config->pickupDelay);
         self::assertFalse($config->experience);
         self::assertSame(8.0, $config->maxDistance);
+        self::assertTrue($config->playerToggle);
+        self::assertFalse($config->feedbackSound);
         self::assertTrue($config->isWorldDisabled("lobby"));
         self::assertTrue($config->isWorldDisabled("minigame"));
         self::assertFalse($config->isWorldDisabled("world"));

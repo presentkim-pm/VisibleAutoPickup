@@ -17,3 +17,14 @@ experience: true
 # picked up, the owner must still be in the same world and within this distance, or the items just stay
 # on the ground and anyone can pick them up. At least 1.
 max-distance: 16
+
+# Whether each player can turn automatic pickup off for themselves [bool] (default: false)
+# false: every player always has automatic pickup and the /autopickup command does not exist.
+# true: players can use /autopickup [on|off] (alias /ap, permission visibleautopickup.command, given to everyone
+#       by default). Without an argument it toggles. The choices are saved in players.yml of the data folder,
+#       and players that never chose have it on. Takes effect after a restart.
+player-toggle: false
+
+# Whether the sound of /autopickup is played [bool] (default: true)
+# This is the server-wide switch, each player can also use /feedbacksound. Only matters when player-toggle is on.
+feedback-sound: true

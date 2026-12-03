@@ -35,12 +35,16 @@ final readonly class PluginConfig{
      * @param array<string, true> $disabledWorlds world folder name => true
      * @param int                 $pickupDelay    ticks before the drops are pulled to the owner
      * @param float               $maxDistance    blocks between the owner and the drops (or the killed mob)
+     * @param bool                $playerToggle   whether players can turn it off for themselves with a command
+     * @param bool                $feedbackSound  whether the sound of the toggle command is played
      */
     private function __construct(
         public array $disabledWorlds,
         public int $pickupDelay,
         public bool $experience,
-        public float $maxDistance
+        public float $maxDistance,
+        public bool $playerToggle,
+        public bool $feedbackSound
     ){}
 
     /** Reads the config, invalid values are replaced with the defaults and reported as warnings of the reader */
@@ -54,7 +58,9 @@ final readonly class PluginConfig{
             $disabledWorlds,
             $reader->ticks("pickup-delay", 0.5, 1),
             $reader->bool("experience", true),
-            $reader->float("max-distance", 16.0, 1.0)
+            $reader->float("max-distance", 16.0, 1.0),
+            $reader->bool("player-toggle", false),
+            $reader->bool("feedback-sound", true)
         );
     }
 

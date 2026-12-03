@@ -6,4 +6,8 @@ version: 2.0.0
 api: [ 5.51.0 ]
 author: PresentKim
 description: Automatically picks up items and xp orbs before others pick them up!
+permissions:
+  visibleautopickup.command:
+    description: Allows turning automatic pickup on or off for yourself with /autopickup (when player-toggle is on)
+    default: true
 ...
