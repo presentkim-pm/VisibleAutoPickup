@@ -33,11 +33,12 @@ This plugin ensures that the owner player takes priority in picking up items and
 
 > Primarily useful to showcase the pickup action to other players, it's even better than instant-pickup plugins
 
-- Owner player automatically picks up items after 0.5 sec (`10 ticks`).
+- Owner player automatically picks up items after 0.5 sec (`10 ticks`) by default.
 - Owner player has a 1 sec (`20 ticks`) priority for XP orbs.
 - Also works when killing entities.
 - Does nothing in creative mode (players without finite resources).
-- No commands, permissions or configuration.
+- Items stay on the ground as usual when the owner went to another world or too far away before the pickup.
+- Everything is configurable, and players can turn it off for themselves if the server allows it.
 
 ---
 
@@ -55,6 +56,38 @@ This plugin ensures that the owner player takes priority in picking up items and
     Poggit releases) is kept on the [`legacy/pmmp-5.44`](https://github.com/presentkim-pm/visibleautopickup/tree/legacy/pmmp-5.44) branch.
 - **Development**
   - `composer install` then `composer test` runs the PHPUnit tests.
+
+---
+
+### Configuration
+
+`plugins/VisibleAutoPickup/config.yml` is created on the first run.
+
+| Key               | Default | Description                                                                                                  |
+|-------------------|---------|--------------------------------------------------------------------------------------------------------------|
+| `disabled-worlds` | `[]`    | World folder names where the plugin does nothing.                                                            |
+| `pickup-delay`    | `0.5`   | Seconds before the drops are pulled to the owner (at least 1 tick).                                          |
+| `experience`      | `true`  | Whether XP orbs are also sent to the owner. `false` leaves them as they are.                                 |
+| `max-distance`    | `16`    | Blocks. A mob kill only counts when the killer is within this distance of the mob. When the items are about to be picked up, the owner must still be in the same world and within this distance, otherwise they are left on the ground. |
+| `player-toggle`   | `false` | Whether each player can turn automatic pickup off with `/autopickup`. Takes effect after a restart.          |
+| `feedback-sound`  | `true`  | Server-wide switch of the sound played by `/autopickup`.                                                     |
+
+### Command
+
+Only available when `player-toggle` is `true`. When it is `false` the command is not registered and every player gets
+automatic pickup.
+
+| Command                | Description                                                                               |
+|------------------------|-------------------------------------------------------------------------------------------|
+| `/autopickup [on\|off]` | Turns automatic pickup on or off for yourself, or toggles it without an argument. Alias `/ap`. |
+
+- Permission: `visibleautopickup.command` (default: everyone)
+- The choice is saved in `players.yml` of the plugin data folder (by XUID, or by lowercase name without one).
+  Players that never used the command have it on.
+- Messages are sent in the language of each player (English and Korean are included, other languages fall back to
+  English). More languages can be added with `resources/locale/<code>.ini`.
+- Also registers `/feedbacksound` of [play-sound-utils](https://github.com/presentkim-pm/play-sound-utils) (when
+  `feedback-sound` is on) so that players can mute or lower the sound.
 
 ---
 

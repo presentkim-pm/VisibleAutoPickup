@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### ✨ Features
+- `config.yml` with `disabled-worlds`, `pickup-delay`, `experience`, `max-distance`, `player-toggle` and
+  `feedback-sound`.
+- `/autopickup [on|off]` (alias `/ap`, permission `visibleautopickup.command`) lets each player turn automatic pickup
+  off for themselves. It is only registered when `player-toggle` is `true` (default `false`), and the choices are saved
+  in `players.yml`.
+- Messages, command descriptions and the libcommand messages are translated per player (English, Korean), with an action
+  bar message and a toggle sound.
+
+### 🐛 Fixes
+- The items stay on the ground as usual when the owner is in another world or farther than `max-distance` at pickup
+  time, instead of being pulled across worlds.
+- A mob kill only counts when the killer is near the mob, and its loot is dropped in the world of the mob.
+
+### 🔄 Changes
+- The plugin data folder is no longer erased, and [presentkim/remove-plugin-data-folder](https://packagist.org/packages/presentkim/remove-plugin-data-folder)
+  is not bundled anymore.
+
 ## 2.0.0 (2026-11-27)
 
 The Poggit plugin version for the original [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) 5.x is kept on the
