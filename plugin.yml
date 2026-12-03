@@ -2,7 +2,7 @@
 name: VisibleAutoPickup
 main: kim\present\visibleautopickup\Main
 src-namespace-prefix: kim\present\visibleautopickup
-version: 2.0.0
+version: 2.1.0
 api: [ 5.51.0 ]
 author: PresentKim
 description: Automatically picks up items and xp orbs before others pick them up!

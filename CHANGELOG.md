@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 (2026-12-03)
 
 ### ✨ Features
 - `config.yml` with `disabled-worlds`, `pickup-delay`, `experience`, `max-distance`, `player-toggle` and
